@@ -1,0 +1,19 @@
+Options -Indexes
+
+<IfModule php_module>
+    php_value max_execution_time 120
+    php_value max_input_time 120
+    php_flag display_errors Off
+    php_flag log_errors On
+</IfModule>
+
+# Pass the Authorization header through to PHP (needed by api/scan.php)
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+
+# Never serve schema dumps, docs, logs or dotfiles
+<FilesMatch "(\.(sql|md|log|bak|ini)|^\..*)$">
+    Require all denied
+</FilesMatch>
+
+# The extension source is installed from disk, not from the web
+RedirectMatch 404 ^/vulnscan/chrome-extension(/|$)
